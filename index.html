@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Kur'an Defteri × Nuzzle · Video Vitrini</title>
+<style>
+  :root {
+    --bg: #0f0c09;
+    --card: #1a1510;
+    --card-2: #231c15;
+    --border: rgba(255, 214, 120, 0.16);
+    --gold: #ffd44d;
+    --gold-2: #f0a81c;
+    --text: #faf6ef;
+    --muted: #b7a996;
+    --ok: #3ad17c;
+    --wait: #ffbe3b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 50% -10%, #2a1e12 0%, var(--bg) 52%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    padding: 20px 14px 56px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 18px 18px 20px; border-radius: 22px;
+    background: linear-gradient(180deg, rgba(35,27,19,0.92), rgba(22,17,12,0.92));
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .brand-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.2px; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); flex-shrink: 0; }
+  .count-pill {
+    font-size: 13px; font-weight: 700; color: #191005;
+    background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    padding: 5px 12px; border-radius: 999px;
+  }
+  .sub { font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .fbtn {
+    border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+    color: var(--muted); font-size: 13px; font-weight: 700;
+    padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  }
+  .fbtn.act { background: rgba(255,212,77,0.16); border-color: rgba(255,212,77,0.55); color: var(--gold); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 16px 38px rgba(0,0,0,0.42);
+  }
+  .media-box {
+    position: relative;
+    background: #080604;
+    aspect-ratio: 9 / 16;
+    max-height: 540px;
+    width: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .media-box video {
+    width: 100%; height: 100%; object-fit: contain; background: #080604;
+    display: block;
+  }
+  .badge {
+    position: absolute; top: 12px; left: 12px; z-index: 5;
+    padding: 5px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.2px;
+    background: rgba(16,12,8,0.82); border: 1px solid rgba(255,255,255,0.14);
+    pointer-events: none;
+  }
+  .badge.wait { color: var(--wait); border-color: rgba(255,190,59,0.45); }
+  .badge.live { color: var(--ok); border-color: rgba(58,209,124,0.45); }
+
+  .body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .title { font-size: 17px; font-weight: 800; line-height: 1.3; }
+  .meta { font-size: 12.5px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+  .note { font-size: 13.5px; color: #dfd4c3; line-height: 1.45; }
+
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+  .btn {
+    flex: 1; min-width: 120px; text-align: center; text-decoration: none;
+    padding: 10px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800;
+    cursor: pointer; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #191005; }
+  .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-link { background: rgba(58,209,124,0.12); color: #8ef2b8; border: 1px solid rgba(58,209,124,0.35); }
+
+  details {
+    margin-top: 4px; background: var(--card-2); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 10px 12px;
+  }
+  summary { font-size: 13px; font-weight: 700; color: var(--gold); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .txt-block {
+    margin-top: 10px; font-size: 12.5px; color: #e7dfd2; white-space: pre-wrap; line-height: 1.48;
+    background: rgba(0,0,0,0.28); padding: 10px; border-radius: 10px;
+  }
+  .copy-row { display: flex; justify-content: flex-end; margin-top: 6px; }
+  .mini-btn {
+    background: rgba(255,212,77,0.15); color: var(--gold); border: 1px solid rgba(255,212,77,0.4);
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .empty { text-align: center; color: var(--muted); padding: 48px 16px; font-size: 15px; }
+  footer { text-align: center; margin-top: 32px; font-size: 12px; color: rgba(183,169,150,0.6); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand-row">
+      <h1><span class="dot"></span>Video Vitrini · Kur'an Defteri</h1>
+      <span class="count-pill" id="count-pill">Yükleniyor…</span>
+    </div>
+    <div class="sub">Hazırlanan bütün videolar burada toplanır. İstediğin zaman açıp izleyebilir, tek tıkla telefonuna indirebilirsin.</div>
+    <div class="filters" id="filters">
+      <button class="fbtn act" data-f="all">Tümü</button>
+      <button class="fbtn" data-f="wait">Onay Bekliyor</button>
+      <button class="fbtn" data-f="live">Yayında</button>
+    </div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+  <footer>Özel önizleme vitrini · Yeni video eklendikçe otomatik güncellenir</footer>
+</div>
+
+<script>
+let ITEMS = [];
+let FILTER = 'all';
+
+function fmtDur(sec) {
+  if (!sec) return '';
+  const m = Math.floor(sec / 60);
+  const s = Math.round(sec % 60);
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function esc(s) {
+  return (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+async function copyText(btn, text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    const old = btn.textContent;
+    btn.textContent = 'Kopyalandı ✓';
+    setTimeout(() => btn.textContent = old, 1600);
+  } catch (e) {
+    alert('Kopyalanamadı, metni seçip kopyalayabilirsin.');
+  }
+}
+
+function render() {
+  const grid = document.getElementById('grid');
+  const list = ITEMS.filter(it => {
+    if (FILTER === 'wait') return (it.durum || '').toLowerCase().includes('bekl');
+    if (FILTER === 'live') return (it.durum || '').toLowerCase().includes('yay');
+    return true;
+  });
+  document.getElementById('count-pill').textContent = `${ITEMS.length} video`;
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty">Bu filtrede henüz video yok.</div>';
+    return;
+  }
+  grid.innerHTML = list.map((it, idx) => {
+    const isLive = (it.durum || '').toLowerCase().includes('yay');
+    const badgeCls = isLive ? 'live' : 'wait';
+    const vUrl = it.video;
+    const absUrl = new URL(vUrl, window.location.href).href;
+    const waText = encodeURIComponent(`${it.baslik}\n${window.location.href}`);
+    return `
+      <article class="card">
+        <div class="media-box">
+          <span class="badge ${badgeCls}">${isLive ? '● ' : '◐ '}${esc(it.durum || 'Hazır')}</span>
+          <video controls playsinline webkit-playsinline preload="metadata" ${it.kapak ? `poster="${esc(it.kapak)}"` : ''}>
+            <source src="${esc(vUrl)}" type="video/mp4">
+          </video>
+        </div>
+        <div class="body">
+          <div class="title">${esc(it.baslik)}</div>
+          <div class="meta">
+            <span>📅 ${esc(it.tarih || '')}</span>
+            ${it.sure_sn ? `<span>⏱ ${fmtDur(it.sure_sn)}</span>` : ''}
+            ${it.boyut_mb ? `<span>📦 ${it.boyut_mb} MB</span>` : ''}
+          </div>
+          ${it.not ? `<div class="note">${esc(it.not)}</div>` : ''}
+          <div class="actions">
+            <a class="btn btn-primary" href="${esc(vUrl)}" download>⬇ Videoyu İndir</a>
+            <a class="btn btn-ghost" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+          ${(it.ig_link || it.yt_link) ? `
+            <div class="actions">
+              ${it.ig_link ? `<a class="btn btn-link" href="${esc(it.ig_link)}" target="_blank" rel="noopener">IG Reels ↗</a>` : ''}
+              ${it.yt_link ? `<a class="btn btn-link" href="${esc(it.yt_link)}" target="_blank" rel="noopener">YT Shorts ↗</a>` : ''}
+            </div>
+          ` : ''}
+          ${it.aciklama ? `
+            <details>
+              <summary>📝 Açıklama & Sabit Yorum (tıkla)</summary>
+              <div class="txt-block">${esc(it.aciklama)}</div>
+              <div class="copy-row"><button class="mini-btn" onclick="copyText(this, ITEMS[${ITEMS.indexOf(it)}].aciklama)">Açıklamayı Kopyala</button></div>
+              ${it.sabit_yorum ? `
+                <div class="txt-block">${esc(it.sabit_yorum)}</div>
+                <div class="copy-row"><button class="mini-btn" onclick="copyText(this, ITEMS[${ITEMS.indexOf(it)}].sabit_yorum)">Sabit Yorumu Kopyala</button></div>
+              ` : ''}
+            </details>
+          ` : ''}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('.fbtn');
+  if (!b) return;
+  FILTER = b.dataset.f;
+  document.querySelectorAll('.fbtn').forEach(x => x.classList.toggle('act', x === b));
+  render();
+});
+
+fetch('data/videos.json?v=' + Date.now())
+  .then(r => r.json())
+  .then(d => { ITEMS = d.videos || []; render(); })
+  .catch(() => { document.getElementById('grid').innerHTML = '<div class="empty">Video listesi yüklenemedi.</div>'; });
+</script>
+</body>
+</html>
